@@ -17,8 +17,23 @@
               :target="p.internal ? undefined : '_blank'"
               :rel="p.internal ? undefined : 'noopener noreferrer'"
             >
-              <span class="projectName">{{ p.name }}</span>
-              <span class="projectKind">{{ p.kind }}</span>
+              <span class="projectHead">
+                <span class="projectName">{{ p.name }}</span>
+                <span class="projectKind">{{ p.kind }}</span>
+              </span>
+              <!-- the same picture each site shows as its link preview (og.jpg) -->
+              <img
+                v-if="p.thumb"
+                class="projectThumb"
+                :src="`/images/projects/${p.thumb}-640.webp`"
+                :srcset="`/images/projects/${p.thumb}-640.webp 640w, /images/projects/${p.thumb}-1200.webp 1200w`"
+                sizes="(max-width: 720px) calc(100vw - 64px), 640px"
+                width="1200"
+                height="630"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              >
             </a>
             <p class="projectText">
               {{ p.text }}
@@ -46,28 +61,28 @@ useSeoMeta({
 })
 
 const projects = [
-  { name: 'Wheek Havoc', kind: 'Browser game, Three.js', href: 'https://wheek-havoc.shafe.dev',
+  { name: 'Wheek Havoc', kind: 'Browser game, Three.js', href: 'https://wheek-havoc.shafe.dev', thumb: 'wheek-havoc',
     repo: 'https://github.com/real-shafe/wheek-havoc',
     text: 'A campy first-person roguelite. A guinea pig punches its way out of a lab full of robot scientists, powered up by science vials.' },
-  { name: 'Shatterfield', kind: 'Browser game, Three.js', href: 'https://shatterfield.shafe.dev',
+  { name: 'Shatterfield', kind: 'Browser game, Three.js', href: 'https://shatterfield.shafe.dev', thumb: 'shatterfield',
     repo: 'https://github.com/real-shafe/shatterfield',
     text: 'A 3D arcade shooter. Fly an interceptor through a glowing asteroid field and shatter the rocks before they hit you.' },
-  { name: 'Weasel Run', kind: 'Browser game', href: 'https://weasel-run.shafe.dev',
+  { name: 'Weasel Run', kind: 'Browser game', href: 'https://weasel-run.shafe.dev', thumb: 'weasel-run',
     repo: 'https://github.com/real-shafe/weasel-run',
     text: 'An endless one-button platformer. A weasel in a red bandana runs through four biomes, bops beetles and grabs coins.' },
-  { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev',
+  { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
     repo: 'https://github.com/real-shafe/tiny_llm',
     text: 'A small GPT trained from scratch on the TinyStories dataset, built up step by step from a bigram baseline. Start a story and it writes the rest, right on your device.' },
-  { name: 'Spanish conjugation decks', kind: 'Python, Anki', href: 'https://spanish-anki.shafe.dev',
+  { name: 'Spanish conjugation decks', kind: 'Python, Anki', href: 'https://spanish-anki.shafe.dev', thumb: 'spanish-anki',
     repo: 'https://github.com/real-shafe/spanish-conjugation-anki',
     text: 'A free Anki deck of 9,000+ Spanish verb conjugation cards, each with an example sentence. Browse every card and download the deck.' },
-  { name: 'Arabic Sound Lab', kind: 'Pronunciation guide and ear test, ElevenLabs', href: 'https://arabic-sound-lab.shafe.dev',
+  { name: 'Arabic Sound Lab', kind: 'Pronunciation guide and ear test, ElevenLabs', href: 'https://arabic-sound-lab.shafe.dev', thumb: 'arabic-sound-lab',
     repo: 'https://github.com/real-shafe/arabic-sound-lab',
     text: 'The sounds of Modern Standard Arabic, laid out from the lips to the throat. Tap any letter, minimal pair or vowel to hear it, voiced by two synthetic ElevenLabs voices.' },
-  { name: 'Arabic Keyboard Drill', kind: 'Typing quiz, ElevenLabs', href: 'https://arabic-keyboard-drill.shafe.dev',
+  { name: 'Arabic Keyboard Drill', kind: 'Typing quiz, ElevenLabs', href: 'https://arabic-keyboard-drill.shafe.dev', thumb: 'arabic-keyboard-drill',
     repo: 'https://github.com/real-shafe/arabic-keyboard-drill',
     text: 'Learn where every letter sits on the iOS Arabic keyboard. Find or name the key, drill the ones you miss, and hear each letter’s name in Arabic when you get it right.' },
-  { name: 'Newton Force Law Sim', kind: 'Browser sim, Python', href: 'https://newton-sim.shafe.dev',
+  { name: 'Newton Force Law Sim', kind: 'Browser sim, Python', href: 'https://newton-sim.shafe.dev', thumb: 'newton-sim',
     repo: 'https://github.com/real-shafe/newton-force-law-sim',
     text: 'A spring-mass physics sandbox with swappable forces, integrators and collision rules. Fling cloth, planets and Newton’s cradle, and watch the energy books balance.' },
 ]
@@ -192,13 +207,38 @@ onBeforeUnmount(() => { disposed = true; field?.stop() })
   border-bottom: 0;
 }
 
+/* name row, then the thumbnail; one link, no wider than the thumbnail */
 .projectLink {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: minmax(0, 40rem);
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.projectHead {
+  display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  color: inherit;
-  text-decoration: none;
+}
+
+.projectThumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(26, 29, 51, 0.14);
+  background: var(--blue-rule);
+  transition: border-color 0.15s;
+}
+
+.projectLink:hover .projectThumb {
+  border-color: var(--red);
 }
 
 .projectName {
@@ -222,7 +262,7 @@ onBeforeUnmount(() => { disposed = true; field?.stop() })
 }
 
 .projectText {
-  margin: 6px 0 0;
+  margin: 10px 0 0;
   max-width: 40rem;
   font-size: 18px;
   line-height: 1.5;
@@ -240,7 +280,8 @@ onBeforeUnmount(() => { disposed = true; field?.stop() })
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projectName {
+  .projectName,
+  .projectThumb {
     transition: none;
   }
 }
