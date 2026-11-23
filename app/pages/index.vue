@@ -61,9 +61,6 @@ useSeoMeta({
 })
 
 const projects = [
-  { name: 'Cbus Run', kind: 'Browser game, Three.js', href: 'https://cbus-run.shafe.dev', thumb: 'cbus-run',
-    repo: 'https://github.com/real-shafe/cbus-run',
-    text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
   { name: 'Wheek Havoc', kind: 'Browser game, Three.js', href: 'https://wheek-havoc.shafe.dev', thumb: 'wheek-havoc',
     repo: 'https://github.com/real-shafe/wheek-havoc',
     text: 'A campy first-person roguelite. A guinea pig punches its way out of a lab full of robot scientists, powered up by science vials.' },
@@ -73,6 +70,9 @@ const projects = [
   { name: 'Weasel Run', kind: 'Browser game', href: 'https://weasel-run.shafe.dev', thumb: 'weasel-run',
     repo: 'https://github.com/real-shafe/weasel-run',
     text: 'An endless one-button platformer. Pick one of four chatty weasels and run through eight biomes, bopping critters and grabbing coins.' },
+  { name: 'Cbus Run', kind: 'Browser game, Three.js', href: 'https://cbus-run.shafe.dev', thumb: 'cbus-run',
+    repo: 'https://github.com/real-shafe/cbus-run',
+    text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
   { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
     repo: 'https://github.com/real-shafe/tiny_llm',
     text: 'A small GPT trained from scratch on the TinyStories dataset, built up step by step from a bigram baseline. Start a story and it writes the rest, right on your device.' },
