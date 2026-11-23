@@ -61,6 +61,9 @@ useSeoMeta({
 })
 
 const projects = [
+  { name: 'Cbus Run', kind: 'Browser game, Three.js', href: 'https://cbus-run.shafe.dev', thumb: 'cbus-run',
+    repo: 'https://github.com/real-shafe/cbus-run',
+    text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
   { name: 'Wheek Havoc', kind: 'Browser game, Three.js', href: 'https://wheek-havoc.shafe.dev', thumb: 'wheek-havoc',
     repo: 'https://github.com/real-shafe/wheek-havoc',
     text: 'A campy first-person roguelite. A guinea pig punches its way out of a lab full of robot scientists, powered up by science vials.' },
