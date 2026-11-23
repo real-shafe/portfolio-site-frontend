@@ -72,7 +72,7 @@ const projects = [
     text: 'A 3D arcade shooter. Fly an interceptor through a glowing asteroid field and shatter the rocks before they hit you.' },
   { name: 'Weasel Run', kind: 'Browser game', href: 'https://weasel-run.shafe.dev', thumb: 'weasel-run',
     repo: 'https://github.com/real-shafe/weasel-run',
-    text: 'An endless one-button platformer. A weasel in a red bandana runs through four biomes, bops beetles and grabs coins.' },
+    text: 'An endless one-button platformer. Pick one of four chatty weasels and run through eight biomes, bopping critters and grabbing coins.' },
   { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
     repo: 'https://github.com/real-shafe/tiny_llm',
     text: 'A small GPT trained from scratch on the TinyStories dataset, built up step by step from a bigram baseline. Start a story and it writes the rest, right on your device.' },
