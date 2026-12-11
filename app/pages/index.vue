@@ -73,7 +73,7 @@ const projects = [
   { name: 'Cbus Run', kind: 'Browser game, Three.js', href: 'https://cbus-run.shafe.dev', thumb: 'cbus-run',
     repo: 'https://github.com/real-shafe/cbus-run',
     text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
-  { name: 'Ghayth Game', kind: 'Browser game, ElevenLabs', href: 'https://ghayth.shafe.dev', thumb: 'ghayth',
+  { name: 'Isma Wajma', kind: 'Browser game, ElevenLabs', href: 'https://isma-wajma.shafe.dev', thumb: 'isma-wajma',
     text: 'A listening game for the Arabic alphabet. Letters fall like rain while a recorded voice calls one out; click only the ones you hear, with look-alike letters and joined pairs to trip you up.' },
   { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
     repo: 'https://github.com/real-shafe/tiny_llm',
