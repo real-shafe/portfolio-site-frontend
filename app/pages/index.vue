@@ -58,6 +58,18 @@ useSeoMeta({
   description: 'Shafe builds study tools, trains tiny language models and makes small games.',
   ogTitle: 'Shafe',
   ogDescription: 'Study tools, tiny language models and small games.',
+  ogType: 'website',
+  ogUrl: 'https://shafe.dev/',
+  ogImage: 'https://shafe.dev/og.jpg',
+  ogImageType: 'image/jpeg',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Shafe: study tools, tiny language models and small games, with six project screenshots',
+  twitterCard: 'summary_large_image',
+  twitterTitle: 'Shafe',
+  twitterDescription: 'Study tools, tiny language models and small games.',
+  twitterImage: 'https://shafe.dev/og.jpg',
+  twitterImageAlt: 'Shafe: study tools, tiny language models and small games, with six project screenshots',
 })
 
 const projects = [
