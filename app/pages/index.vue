@@ -87,6 +87,8 @@ const projects = [
     text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
   { name: 'Isma Wajma', kind: 'Browser game, ElevenLabs', href: 'https://isma-wajma.shafe.dev', thumb: 'isma-wajma',
     text: 'A listening game for the Arabic alphabet. Letters fall like rain while a recorded voice calls one out; click only the ones you hear, with look-alike letters and joined pairs to trip you up.' },
+  { name: 'Escucha y toca', kind: 'Browser game, Three.js', href: 'https://lang-demo.shafe.dev', thumb: 'lang-demo',
+    text: 'A Spanish listening game with no written words. Step into a tiny 3D stable, kitchen, bedroom or park, hear a voice ask for something, and tap the right one.' },
   { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
     repo: 'https://github.com/real-shafe/tiny_llm',
     text: 'A small GPT trained from scratch on the TinyStories dataset, built up step by step from a bigram baseline. Start a story and it writes the rest, right on your device.' },
