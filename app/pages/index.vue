@@ -30,7 +30,7 @@
                 sizes="(max-width: 720px) calc(100vw - 64px), 640px"
                 width="1200"
                 height="630"
-                alt=""
+                :alt="p.alt"
                 loading="lazy"
                 decoding="async"
               >
@@ -53,9 +53,9 @@
 </template>
 
 <script setup lang="ts">
-useHead({ title: 'Shafe' })
+useHead({ title: 'shafe: personal site' })
 useSeoMeta({
-  description: 'Shafe builds study tools, trains tiny language models and makes small games.',
+  description: 'hub for all my projects',
   ogTitle: 'Shafe',
   ogDescription: 'Study tools, tiny language models and small games.',
   ogType: 'website',
@@ -74,34 +74,45 @@ useSeoMeta({
 
 const projects = [
   { name: 'Wheek Havoc', kind: 'Browser game, Three.js', href: 'https://wheek-havoc.shafe.dev', thumb: 'wheek-havoc',
+    alt: 'A guinea pig in a red cape, with robot scientists behind it in a lab',
     repo: 'https://github.com/real-shafe/wheek-havoc',
     text: 'A campy first-person roguelite. A guinea pig punches its way out of a lab full of robot scientists, powered up by science vials.' },
   { name: 'Shatterfield', kind: 'Browser game, Three.js', href: 'https://shatterfield.shafe.dev', thumb: 'shatterfield',
+    alt: 'A white starfighter flying past asteroids near a burning sun',
     repo: 'https://github.com/real-shafe/shatterfield',
     text: 'A 3D arcade shooter. Fly an interceptor through a glowing asteroid field and shatter the rocks before they hit you.' },
   { name: 'Weasel Run', kind: 'Browser game', href: 'https://weasel-run.shafe.dev', thumb: 'weasel-run',
+    alt: 'A weasel in a red bandana leaping a gap at the beach, a lighthouse behind',
     repo: 'https://github.com/real-shafe/weasel-run',
     text: 'An endless one-button platformer. Pick one of four chatty weasels and run through eight biomes, bopping critters and grabbing coins.' },
   { name: 'Cbus Run', kind: 'Browser game, Three.js', href: 'https://cbus-run.shafe.dev', thumb: 'cbus-run',
+    alt: 'A longboarder heading for a lit steel arch over an autumn street',
     repo: 'https://github.com/real-shafe/cbus-run',
     text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
   { name: 'Isma Wajma', kind: 'Browser game, ElevenLabs', href: 'https://isma-wajma.shafe.dev', thumb: 'isma-wajma',
+    alt: 'Arabic letters falling down a plain white page',
     text: 'A listening game for the Arabic alphabet. Letters fall like rain while a recorded voice calls one out; click only the ones you hear, with look-alike letters and joined pairs to trip you up.' },
   { name: 'Escucha y toca', kind: 'Browser game, Three.js', href: 'https://lang-demo.shafe.dev', thumb: 'lang-demo',
+    alt: 'Four tiny 3D scenes: a stable, a kitchen, a bedroom and a park',
     text: 'A Spanish listening game with no written words. Step into a tiny 3D stable, kitchen, bedroom or park, hear a voice ask for something, and tap the right one.' },
   { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
+    alt: 'A box with the opening of a story typed in, above sliders for the settings',
     repo: 'https://github.com/real-shafe/tiny_llm',
     text: 'A small GPT trained from scratch on the TinyStories dataset, built up step by step from a bigram baseline. Start a story and it writes the rest, right on your device.' },
   { name: 'Spanish conjugation decks', kind: 'Python, Anki', href: 'https://spanish-anki.shafe.dev', thumb: 'spanish-anki',
+    alt: 'A sample card for the verb volver beside the download button',
     repo: 'https://github.com/real-shafe/spanish-conjugation-anki',
     text: 'A free Anki deck of 9,000+ Spanish verb conjugation cards, each with an example sentence. Browse every card and download the deck.' },
   { name: 'Arabic Sound Lab', kind: 'Pronunciation guide and ear test, ElevenLabs', href: 'https://arabic-sound-lab.shafe.dev', thumb: 'arabic-sound-lab',
+    alt: 'A cutaway of the mouth and throat beside two Arabic words to compare',
     repo: 'https://github.com/real-shafe/arabic-sound-lab',
     text: 'The sounds of Modern Standard Arabic, laid out from the lips to the throat. Tap any letter, minimal pair or vowel to hear it, voiced by two synthetic ElevenLabs voices.' },
   { name: 'Arabic Keyboard Drill', kind: 'Typing quiz, ElevenLabs', href: 'https://arabic-keyboard-drill.shafe.dev', thumb: 'arabic-keyboard-drill',
+    alt: 'An on-screen Arabic keyboard, asking for the letter dāl',
     repo: 'https://github.com/real-shafe/arabic-keyboard-drill',
     text: 'Learn where every letter sits on the iOS Arabic keyboard. Find or name the key, drill the ones you miss, and hear each letter’s name in Arabic when you get it right.' },
   { name: 'Newton Force Law Sim', kind: 'Browser sim, Python', href: 'https://newton-sim.shafe.dev', thumb: 'newton-sim',
+    alt: 'Five balls hanging on strings, the last one swinging out, above an energy graph',
     repo: 'https://github.com/real-shafe/newton-force-law-sim',
     text: 'A spring-mass physics sandbox with swappable forces, integrators and collision rules. Fling cloth, planets and Newton’s cradle, and watch the energy books balance.' },
 ]
