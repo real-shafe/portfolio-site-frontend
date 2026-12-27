@@ -1,154 +1,173 @@
 <template>
-  <main class="home">
-    <section ref="hero" class="hero" :class="{ particlesReady }">
-      <img class="portraitFallback" src="/images/shafe-avatar.jpg" alt="Shafe’s black-and-white portrait" width="400" height="400" fetchpriority="high">
-      <canvas ref="canvas" class="field" aria-hidden="true"></canvas>
-      <h1 class="srOnly">Shafe</h1>
-    </section>
+  <div class="tb-home">
+    <h1 class="srOnly">Shafe</h1>
 
-    <section id="projects" class="card" aria-labelledby="projects-title">
-      <div class="cardInner">
-        <h2 id="projects-title" class="cardTitle">Projects</h2>
-        <ul class="projects">
-          <li v-for="p in projects" :key="p.name" class="project">
-            <a
-              class="projectLink"
-              :href="p.href"
-              :target="p.internal ? undefined : '_blank'"
-              :rel="p.internal ? undefined : 'noopener noreferrer'"
-            >
-              <span class="projectHead">
-                <span class="projectName">{{ p.name }}</span>
-                <span class="projectKind">{{ p.kind }}</span>
-              </span>
-              <!-- the same picture each site shows as its link preview (og.jpg) -->
-              <img
-                v-if="p.thumb"
-                class="projectThumb"
-                :src="`/images/projects/${p.thumb}-640.webp`"
-                :srcset="`/images/projects/${p.thumb}-640.webp 640w, /images/projects/${p.thumb}-1200.webp 1200w`"
-                sizes="(max-width: 720px) calc(100vw - 64px), 640px"
-                width="1200"
-                height="630"
-                :alt="p.alt"
-                loading="lazy"
-                decoding="async"
-              >
-            </a>
-            <p class="projectText">
-              {{ p.text }}
-              <a
-                v-if="p.repo"
-                class="repoLink"
-                :href="p.repo"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Source</a>
-            </p>
-          </li>
-        </ul>
+    <main class="stage" aria-label="Shafe portfolio">
+      <canvas ref="fxBack" class="fx-back" aria-hidden="true" />
+      <div ref="worldEl" class="world" />
+      <canvas ref="fxFront" class="fx-front" aria-hidden="true" />
+    </main>
+
+    <div ref="scoreHud" class="score-hud" aria-live="polite">
+      <div class="score-row">
+        <div class="score-block">
+          <span class="score-lbl">Score</span>
+          <span ref="scoreNumEl" class="score-num">0</span>
+        </div>
+        <div class="score-block">
+          <span class="score-lbl">Wave</span>
+          <span ref="waveNumEl" class="score-sub">01</span>
+        </div>
+        <div ref="bestBlock" class="score-block" hidden>
+          <span class="score-lbl">Best</span>
+          <span ref="bestNumEl" class="score-sub">0</span>
+        </div>
+        <span ref="comboBadge" class="score-combo">×2</span>
       </div>
-    </section>
-  </main>
+      <div ref="comboTrack" class="combo-track">
+        <div ref="comboFill" class="combo-fill" />
+      </div>
+    </div>
+
+    <div ref="tidyControls" class="tidy-controls">
+      <button ref="soundBtn" type="button" class="pill-btn sound-btn" title="Toggle sound">Sound On</button>
+      <button ref="tidyBtn" type="button" class="pill-btn">Tidy</button>
+    </div>
+
+    <aside ref="sheetEl" class="sheet" aria-hidden="true" aria-label="Details">
+      <div ref="sheetBar" class="sheet-bar" />
+      <div class="sheet-head">
+        <span ref="sheetMeta" />
+        <button ref="sheetClose" type="button" class="sheet-close" aria-label="Close">×</button>
+      </div>
+      <div ref="sheetBody" class="sheet-body" />
+      <div ref="sheetFoot" class="sheet-foot" />
+    </aside>
+  </div>
 </template>
 
 <script setup lang="ts">
-useHead({ title: 'shafe: personal site' })
+import { mountToyboxHome } from '~/utils/toybox-home'
+
+useHead({
+  title: 'Shafe',
+  meta: [{ name: 'theme-color', content: '#08090c' }],
+  link: [
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
+    },
+  ],
+})
+
 useSeoMeta({
-  description: 'hub for all my projects',
+  description: 'I orchestrate computers to do cool stuff. Interested in LLMs, languages, interface design, and smart engineering.',
   ogTitle: 'Shafe',
-  ogDescription: 'Study tools, tiny language models and small games.',
+  ogDescription: 'I orchestrate computers to do cool stuff. Interested in LLMs, languages, interface design, and smart engineering.',
   ogType: 'website',
   ogUrl: 'https://shafe.dev/',
   ogImage: 'https://shafe.dev/og.jpg',
   ogImageType: 'image/jpeg',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: 'Shafe: study tools, tiny language models and small games, with six project screenshots',
+  ogImageAlt: 'Shafe portfolio projects',
   twitterCard: 'summary_large_image',
   twitterTitle: 'Shafe',
-  twitterDescription: 'Study tools, tiny language models and small games.',
+  twitterDescription: 'I orchestrate computers to do cool stuff. Interested in LLMs, languages, interface design, and smart engineering.',
   twitterImage: 'https://shafe.dev/og.jpg',
-  twitterImageAlt: 'Shafe: study tools, tiny language models and small games, with six project screenshots',
+  twitterImageAlt: 'Shafe portfolio projects',
 })
 
-const projects = [
-  { name: 'Wheek Havoc', kind: 'Browser game, Three.js', href: 'https://wheek-havoc.shafe.dev', thumb: 'wheek-havoc',
-    alt: 'A guinea pig in a red cape, with robot scientists behind it in a lab',
-    repo: 'https://github.com/real-shafe/wheek-havoc',
-    text: 'A campy first-person roguelite. A guinea pig punches its way out of a lab full of robot scientists, powered up by science vials.' },
-  { name: 'Shatterfield', kind: 'Browser game, Three.js', href: 'https://shatterfield.shafe.dev', thumb: 'shatterfield',
-    alt: 'A white starfighter flying past asteroids near a burning sun',
-    repo: 'https://github.com/real-shafe/shatterfield',
-    text: 'A 3D arcade shooter. Fly an interceptor through a glowing asteroid field and shatter the rocks before they hit you.' },
-  { name: 'Weasel Run', kind: 'Browser game', href: 'https://weasel-run.shafe.dev', thumb: 'weasel-run',
-    alt: 'A weasel in a red bandana leaping a gap at the beach, a lighthouse behind',
-    repo: 'https://github.com/real-shafe/weasel-run',
-    text: 'An endless one-button platformer. Pick one of four chatty weasels and run through eight biomes, bopping critters and grabbing coins.' },
-  { name: 'Cbus Run', kind: 'Browser game, Three.js', href: 'https://cbus-run.shafe.dev', thumb: 'cbus-run',
-    alt: 'A longboarder heading for a lit steel arch over an autumn street',
-    repo: 'https://github.com/real-shafe/cbus-run',
-    text: 'A longboard run down 2.3 miles of real Columbus, Ohio: under the Short North arches, through downtown and over the Scioto to COSI. The streets, buildings, trees and terrain are rebuilt in 3D from OpenStreetMap, lidar and USGS elevation data.' },
-  { name: 'Isma Wajma', kind: 'Browser game, ElevenLabs', href: 'https://isma-wajma.shafe.dev', thumb: 'isma-wajma',
-    alt: 'Arabic letters falling down a plain white page',
-    text: 'A listening game for the Arabic alphabet. Letters fall like rain while a recorded voice calls one out; click only the ones you hear, with look-alike letters and joined pairs to trip you up.' },
-  { name: 'Escucha y toca', kind: 'Browser game, Three.js', href: 'https://lang-demo.shafe.dev', thumb: 'lang-demo',
-    alt: 'Four tiny 3D scenes: a stable, a kitchen, a bedroom and a park',
-    text: 'A Spanish listening game with no written words. Step into a tiny 3D stable, kitchen, bedroom or park, hear a voice ask for something, and tap the right one.' },
-  { name: 'Short Story LLM', kind: 'PyTorch, runs in the browser', href: 'https://tiny-llm.shafe.dev', thumb: 'tiny-llm',
-    alt: 'A box with the opening of a story typed in, above sliders for the settings',
-    repo: 'https://github.com/real-shafe/tiny_llm',
-    text: 'A small GPT trained from scratch on the TinyStories dataset, built up step by step from a bigram baseline. Start a story and it writes the rest, right on your device.' },
-  { name: 'Spanish conjugation decks', kind: 'Python, Anki', href: 'https://spanish-anki.shafe.dev', thumb: 'spanish-anki',
-    alt: 'A sample card for the verb volver beside the download button',
-    repo: 'https://github.com/real-shafe/spanish-conjugation-anki',
-    text: 'A free Anki deck of 9,000+ Spanish verb conjugation cards, each with an example sentence. Browse every card and download the deck.' },
-  { name: 'Arabic Sound Lab', kind: 'Pronunciation guide and ear test, ElevenLabs', href: 'https://arabic-sound-lab.shafe.dev', thumb: 'arabic-sound-lab',
-    alt: 'A cutaway of the mouth and throat beside two Arabic words to compare',
-    repo: 'https://github.com/real-shafe/arabic-sound-lab',
-    text: 'The sounds of Modern Standard Arabic, laid out from the lips to the throat. Tap any letter, minimal pair or vowel to hear it, voiced by two synthetic ElevenLabs voices.' },
-  { name: 'Arabic Keyboard Drill', kind: 'Typing quiz, ElevenLabs', href: 'https://arabic-keyboard-drill.shafe.dev', thumb: 'arabic-keyboard-drill',
-    alt: 'An on-screen Arabic keyboard, asking for the letter dāl',
-    repo: 'https://github.com/real-shafe/arabic-keyboard-drill',
-    text: 'Learn where every letter sits on the iOS Arabic keyboard. Find or name the key, drill the ones you miss, and hear each letter’s name in Arabic when you get it right.' },
-  { name: 'Newton Force Law Sim', kind: 'Browser sim, Python', href: 'https://newton-sim.shafe.dev', thumb: 'newton-sim',
-    alt: 'Five balls hanging on strings, the last one swinging out, above an energy graph',
-    repo: 'https://github.com/real-shafe/newton-force-law-sim',
-    text: 'A spring-mass physics sandbox with swappable forces, integrators and collision rules. Fling cloth, planets and Newton’s cradle, and watch the energy books balance.' },
-]
+const worldEl = ref<HTMLElement | null>(null)
+const fxBack = ref<HTMLCanvasElement | null>(null)
+const fxFront = ref<HTMLCanvasElement | null>(null)
+const tidyControls = ref<HTMLElement | null>(null)
+const tidyBtn = ref<HTMLButtonElement | null>(null)
+const soundBtn = ref<HTMLButtonElement | null>(null)
+const scoreHud = ref<HTMLElement | null>(null)
+const scoreNumEl = ref<HTMLElement | null>(null)
+const waveNumEl = ref<HTMLElement | null>(null)
+const bestBlock = ref<HTMLElement | null>(null)
+const bestNumEl = ref<HTMLElement | null>(null)
+const comboBadge = ref<HTMLElement | null>(null)
+const comboTrack = ref<HTMLElement | null>(null)
+const comboFill = ref<HTMLElement | null>(null)
+const sheetEl = ref<HTMLElement | null>(null)
+const sheetBar = ref<HTMLElement | null>(null)
+const sheetMeta = ref<HTMLElement | null>(null)
+const sheetBody = ref<HTMLElement | null>(null)
+const sheetFoot = ref<HTMLElement | null>(null)
+const sheetClose = ref<HTMLButtonElement | null>(null)
 
-const canvas = ref<HTMLCanvasElement | null>(null)
-const hero = ref<HTMLElement | null>(null)
-const particlesReady = ref(false)
-let disposed = false
-let field: { stop: () => void } | null = null
+let cleanup: (() => void) | null = null
 
-onMounted(async () => {
-  if (!canvas.value || !hero.value) return
-  try {
-    // served as a static file, so keep the bundler from trying to resolve it
-    const url = '/js/portrait-particles.js'
-    const mod = await import(/* @vite-ignore */ url)
-    if (disposed || !canvas.value || !hero.value) return
-    const started = await mod.start(canvas.value, { imageUrl: '/images/shafe-avatar.jpg', eventTarget: hero.value })
-    if (disposed) { started.stop(); return }
-    field = started
-    particlesReady.value = true
-  } catch (e) {
-    console.warn('Portrait particles could not start', e)
-  }
+onMounted(() => {
+  if (
+    !worldEl.value || !fxBack.value || !fxFront.value ||
+    !tidyControls.value || !tidyBtn.value || !soundBtn.value ||
+    !scoreHud.value || !scoreNumEl.value || !waveNumEl.value ||
+    !bestBlock.value || !bestNumEl.value || !comboBadge.value ||
+    !comboTrack.value || !comboFill.value ||
+    !sheetEl.value || !sheetBar.value || !sheetMeta.value ||
+    !sheetBody.value || !sheetFoot.value || !sheetClose.value
+  ) return
+
+  cleanup = mountToyboxHome({
+    worldEl: worldEl.value,
+    fxBack: fxBack.value,
+    fxFront: fxFront.value,
+    tidyControls: tidyControls.value,
+    tidyBtn: tidyBtn.value,
+    soundBtn: soundBtn.value,
+    scoreHud: scoreHud.value,
+    scoreNumEl: scoreNumEl.value,
+    waveNumEl: waveNumEl.value,
+    bestBlock: bestBlock.value,
+    bestNumEl: bestNumEl.value,
+    comboBadge: comboBadge.value,
+    comboTrack: comboTrack.value,
+    comboFill: comboFill.value,
+    sheetEl: sheetEl.value,
+    sheetBar: sheetBar.value,
+    sheetMeta: sheetMeta.value,
+    sheetBody: sheetBody.value,
+    sheetFoot: sheetFoot.value,
+    sheetClose: sheetClose.value,
+  })
 })
 
-onBeforeUnmount(() => { disposed = true; field?.stop() })
+onBeforeUnmount(() => {
+  cleanup?.()
+  cleanup = null
+})
 </script>
 
-<style scoped>
-.home {
-  background: var(--ink);
-  color: var(--paper);
+<style>
+.tb-home {
+  --tb-bg: #08090c;
+  --tb-wash-rgba: rgba(115, 130, 175, 0.08);
+  --tb-surface: #14161e;
+  --tb-glass: rgba(15, 17, 24, 0.86);
+  --tb-glass-strong: rgba(14, 16, 23, 0.95);
+  --tb-ink: #f1f3f8;
+  --tb-body: #cdd3e2;
+  --tb-muted: #8b94ab;
+  --tb-border: rgba(255, 255, 255, 0.1);
+  --tb-border-hi: rgba(255, 255, 255, 0.24);
+  --tb-card-radius: 10px;
+  --tb-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tb-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--tb-bg);
+  color: var(--tb-ink);
+  font-family: var(--tb-sans);
+  user-select: none;
 }
 
-.srOnly {
+.tb-home .srOnly {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -157,162 +176,610 @@ onBeforeUnmount(() => { disposed = true; field?.stop() })
   white-space: nowrap;
 }
 
-.hero {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 520px;
+.tb-home .stage {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
-  touch-action: pan-y;
+  background-color: var(--tb-bg);
+  background-image: radial-gradient(ellipse 68% 46% at 50% -6%, var(--tb-wash-rgba) 0%, transparent 72%);
+  touch-action: none;
 }
 
-.field {
-  position: absolute;
+.tb-home .fx-back {
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 1;
+  pointer-events: none;
   display: block;
 }
 
-.portraitFallback {
+.tb-home .world {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.tb-home .fx-front {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  display: block;
+}
+
+.tb-home .phys-tile {
   position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(78vw, 48svh, 620px);
-  height: auto;
-  border-radius: 50%;
+  left: 0;
+  top: 0;
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-card-radius);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 32px rgba(0, 0, 0, 0.56);
+  cursor: grab;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-.particlesReady .portraitFallback {
-  visibility: hidden;
+.tb-home .phys-tile:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 40px rgba(0, 0, 0, 0.68);
 }
 
-
-.projectLink:focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 3px;
+.tb-home .phys-tile.is-grabbed {
+  cursor: grabbing;
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 28px 56px rgba(0, 0, 0, 0.82);
 }
 
-/* the projects list is one big index card */
-.card {
+.tb-home .phys-tile.is-hit {
+  border-color: rgba(255, 255, 255, 0.65);
+  transition: border-color 0.04s ease;
+}
+
+.tb-home .phys-tile.is-selected {
+  border-color: rgba(241, 243, 248, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(241, 243, 248, 0.24),
+    0 18px 42px rgba(0, 0, 0, 0.72);
+}
+
+.tb-home .pt-thumb {
+  flex: 1;
+  min-height: 0;
+  background: #0d0f15;
+  overflow: hidden;
   position: relative;
-  margin: 0 clamp(12px, 3vw, 40px) clamp(24px, 5vw, 64px);
-  background: var(--paper);
-  color: var(--text);
-  border-radius: 6px;
-  box-shadow: 0 30px 60px rgba(8, 12, 40, 0.45);
 }
 
-.cardInner {
-  padding: 40px clamp(20px, 5vw, 64px) 56px;
+.tb-home .pt-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
 }
 
-.cardTitle {
-  margin: 0 0 32px;
-  padding-bottom: 14px;
-  font-size: clamp(40px, 6vw, 64px);
+.tb-home .pt-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  background: linear-gradient(to top, rgba(8, 9, 13, 0.94) 0%, rgba(8, 9, 13, 0.56) 58%, transparent 100%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.tb-home .pt-title {
+  font-family: var(--tb-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--tb-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-home .phys-puck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(8, 9, 12, 0.85),
+    0 14px 34px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+  cursor: grab;
+  will-change: transform;
+  touch-action: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tb-home .phys-puck:hover {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(8, 9, 12, 0.85),
+    0 18px 40px rgba(0, 0, 0, 0.78);
+}
+
+.tb-home .phys-puck.is-grabbed {
+  cursor: grabbing;
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(8, 9, 12, 0.85),
+    0 26px 52px rgba(0, 0, 0, 0.84);
+}
+
+.tb-home .phys-puck.is-hit {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(8, 9, 12, 0.85),
+    0 0 26px rgba(241, 243, 248, 0.45);
+}
+
+.tb-home .phys-puck img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
+  filter: none;
+  pointer-events: none;
+}
+
+.tb-home .tidy-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tb-home .tidy-controls.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tb-home .pill-btn {
+  appearance: none;
+  background: var(--tb-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--tb-ink);
+  font-family: var(--tb-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 8px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.5);
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.tb-home .pill-btn:hover {
+  background: rgba(28, 32, 44, 0.92);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.tb-home .pill-btn:active {
+  transform: scale(0.96);
+}
+
+.tb-home .pill-btn.sound-btn {
+  display: none;
+}
+
+.tb-home .tidy-controls.game-on .pill-btn.sound-btn {
+  display: inline-flex;
+}
+
+.tb-home .score-hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--tb-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 9px 14px 8px;
+  font-family: var(--tb-mono);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tb-home .score-hud.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tb-home .score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.tb-home .score-block {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.tb-home .score-lbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tb-muted);
+}
+
+.tb-home .score-num {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--tb-ink);
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tb-home .score-num.bump {
+  transform: scale(1.24);
+}
+
+.tb-home .score-sub {
+  font-size: 0.78rem;
+  color: var(--tb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-home .score-combo {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e5c47c;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tb-home .score-combo.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tb-home .combo-track {
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tb-home .combo-track.active {
+  opacity: 1;
+}
+
+.tb-home .combo-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(229, 196, 124, 0.55), #e5c47c);
+  transform-origin: left center;
+}
+
+.tb-home .sheet {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: 376px;
+  max-width: calc(100vw - 28px);
+  background: var(--tb-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 28px 64px rgba(0, 0, 0, 0.76);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(calc(100% + 28px));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: text;
+}
+
+.tb-home .sheet.is-open {
+  transform: translateX(0);
+}
+
+.tb-home .sheet-bar {
+  height: 3px;
+  background: #cfd6e6;
+  flex-shrink: 0;
+}
+
+.tb-home .sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: var(--tb-mono);
+  font-size: 0.71rem;
+  color: var(--tb-muted);
+}
+
+.tb-home .sheet-close {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tb-ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 1rem;
   line-height: 1;
-  font-weight: 800;
-  font-stretch: 80%;
-  border-bottom: 4px solid var(--red);
-  margin-left: calc(-1 * clamp(20px, 5vw, 64px));
-  margin-right: calc(-1 * clamp(20px, 5vw, 64px));
-  padding-left: clamp(20px, 5vw, 64px);
+  cursor: pointer;
 }
 
-.projects {
-  max-width: 52rem;
-  list-style: none;
+.tb-home .sheet-close:hover {
+  background: var(--tb-ink);
+  color: var(--tb-bg);
+  border-color: var(--tb-ink);
+}
+
+.tb-home .sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tb-home .sheet-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0f15;
+}
+
+.tb-home .sheet-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tb-home .sheet-title {
   margin: 0;
-  padding: 0;
+  font-family: var(--tb-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--tb-ink);
 }
 
-.project {
-  padding: 18px 0 20px;
-  border-bottom: 2px solid var(--blue-rule);
+.tb-home .sheet-kind {
+  margin: 4px 0 0;
+  font-family: var(--tb-mono);
+  font-size: 0.72rem;
+  color: var(--tb-muted);
 }
 
-.project:last-child {
-  border-bottom: 0;
+.tb-home .sheet-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--tb-body);
+  white-space: pre-line;
 }
 
-/* name row, then the thumbnail; one link, no wider than the thumbnail */
-.projectLink {
-  display: grid;
-  grid-template-columns: minmax(0, 40rem);
-  gap: 12px;
-  width: fit-content;
-  max-width: 100%;
-  color: inherit;
+.tb-home .social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tb-home .social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 9px;
   text-decoration: none;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--tb-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
-.projectHead {
+.tb-home .social-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.tb-home .social-btn-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-home .social-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: block;
+  fill: currentColor;
+}
+
+.tb-home .social-handle {
+  font-family: var(--tb-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--tb-muted);
+}
+
+.tb-home .sheet-fact {
+  padding: 11px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  font-family: var(--tb-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--tb-ink);
+}
+
+.tb-home .sheet-tags {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  gap: 6px;
 }
 
-.projectThumb {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1200 / 630;
+.tb-home .sheet-tag {
+  font-family: var(--tb-mono);
+  font-size: 0.68rem;
+  color: var(--tb-body);
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tb-home .sheet-foot {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(11, 12, 16, 0.45);
+  display: flex;
+  gap: 8px;
+}
+
+.tb-home .btn-primary,
+.tb-home .btn-secondary {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.tb-home .btn-primary {
+  background: var(--tb-ink);
+  color: #08090c;
+  border: 1px solid var(--tb-ink);
+}
+
+.tb-home .btn-primary:hover {
+  background: #ffffff;
+}
+
+.tb-home .btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tb-ink);
+  border: 1px solid var(--tb-border-hi);
+}
+
+.tb-home .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tb-home .puck-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tb-home .puck-profile-head img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
   object-fit: cover;
-  border-radius: 4px;
-  border: 1px solid rgba(26, 29, 51, 0.14);
-  background: var(--blue-rule);
-  transition: border-color 0.15s;
+  border: 1.5px solid rgba(235, 240, 248, 0.8);
+  background: #ffffff;
+  filter: none;
 }
 
-.projectLink:hover .projectThumb {
-  border-color: var(--red);
-}
-
-.projectName {
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  line-height: 1.15;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 5px;
-  transition: text-decoration-color 0.15s;
-}
-
-.projectLink:hover .projectName {
-  text-decoration-color: var(--red);
-}
-
-.projectKind {
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.projectText {
-  margin: 10px 0 0;
-  max-width: 40rem;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.repoLink {
-  margin-left: 4px;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.repoLink:hover {
-  color: var(--red);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projectName,
-  .projectThumb {
-    transition: none;
+@media (max-width: 760px) {
+  .tb-home .tidy-controls {
+    right: 10px;
+    bottom: 10px;
+  }
+  .tb-home .score-hud {
+    top: 10px;
+    left: 10px;
+    padding: 7px 10px;
+  }
+  .tb-home .sheet {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 75dvh;
+    transform: translateY(calc(100% + 24px));
+  }
+  .tb-home .sheet.is-open {
+    transform: translateY(0);
   }
 }
 </style>
