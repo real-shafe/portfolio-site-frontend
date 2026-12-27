@@ -5,8 +5,8 @@
 <script setup lang="ts">
 useHead({
   htmlAttrs: { lang: 'en' },
-  // the home page's title already names the site, so it goes without the suffix
-  titleTemplate: (t?: string) => (!t ? 'Shafe' : t.startsWith('shafe:') ? t : `${t} | Shafe`),
+  // the home page's title is the site name itself, so it goes without the suffix
+  titleTemplate: (t?: string) => (t && t !== 'Shafe' ? `${t} | Shafe` : 'Shafe'),
   meta: [{ name: 'theme-color', content: '#1E2A5A' }],
   link: [
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
