@@ -116,7 +116,7 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'banterton',
     num: '06',
-    name: 'Banterton',
+    name: 'Banterton Demo',
     kind: 'Browser game, Three.js',
     category: 'Language',
     tags: ['Three.js', 'Spanish', 'Audio'],
