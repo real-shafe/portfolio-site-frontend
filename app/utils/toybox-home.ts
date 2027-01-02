@@ -155,8 +155,8 @@ export const PROJECTS: PortfolioProject[] = [
     thumb: '/images/projects/spanish-anki-640.webp',
     thumbHi: '/images/projects/spanish-anki-1200.webp',
     accent: '#b45309',
-    text: 'A free Anki deck of 9,000+ Spanish verb conjugation cloze cards, each paired with an example sentence.',
-    fact: '9,000+ searchable cloze cards',
+    text: 'A free Anki deck of 9,348 Spanish verb conjugation cloze cards, each paired with an example sentence.',
+    fact: '9,348 cloze cards, 159 verbs',
   },
   {
     id: 'newton-sim',
