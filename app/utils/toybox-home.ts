@@ -203,6 +203,21 @@ export const PROJECTS: PortfolioProject[] = [
     text: 'A spring-mass physics sandbox with selectable forces, numerical integrators and collision rules.',
     fact: 'Ported from simulation.py, live energy chart',
   },
+  {
+    id: 'five-words',
+    num: '12',
+    name: 'Five Words',
+    kind: 'Daily vocabulary, Claude API',
+    category: 'Language',
+    tags: ['Vocabulary', 'Claude API', 'Daily'],
+    href: 'https://five-words.shafe.dev',
+    repo: null,
+    thumb: '/images/projects/five-words-640.webp',
+    thumbHi: '/images/projects/five-words-1200.webp',
+    accent: '#64748b',
+    text: 'Five words, phrases or idioms a day to explain in plain language. Claude rates each explanation from 1 to 10.',
+    fact: 'Definitions with word origins',
+  },
 ]
 
 const SOCIAL_ICONS: Record<string, string> = {
@@ -527,15 +542,16 @@ export function mountToyboxHome(refs: ToyboxRefs): () => void {
     let cols = 4
     if (W < 620) cols = 2
     else if (W < 960) cols = 3
-    const rows = Math.ceil(12 / cols)
+    else if (W >= 1240) cols = 5
+    const rows = Math.ceil((PROJECTS.length + 1) / cols)
     const padX = W < 620 ? 14 : 36
     const gap = W < 620 ? 12 : 20
     const maxTileW = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols)
     const maxTileH = Math.floor((H - topClear - bottomClear - gap * (rows - 1)) / rows)
     const baseW = Math.max(134, Math.min(234, maxTileW))
     const tileW = Math.round(baseW * CFG.cardScale)
-    const tileH = Math.max(88, Math.min(182, Math.round(Math.min(maxTileH, baseW * 0.7) * CFG.cardScale)))
-    const puckD = Math.max(64, Math.min(126, Math.round(Math.min(baseW, baseW * 0.72) * CFG.puckScale)))
+    const tileH = Math.max(76, Math.min(182, Math.round(Math.min(maxTileH, baseW * 0.7) * CFG.cardScale)))
+    const puckD = Math.max(64, Math.min(126, tileH + gap, Math.round(Math.min(baseW, baseW * 0.72) * CFG.puckScale)))
     return { W, H, topClear, bottomClear, cols, rows, gap, tileW, tileH, puckD }
   }
 
@@ -563,7 +579,9 @@ export function mountToyboxHome(refs: ToyboxRefs): () => void {
     bodies.forEach((b, idx) => {
       const col = idx % m.cols
       const row = Math.floor(idx / m.cols)
-      b.tx = startX + col * (m.tileW + m.gap) + m.tileW / 2
+      const inRow = Math.min(m.cols, bodies.length - row * m.cols)
+      const rowShift = ((m.cols - inRow) * (m.tileW + m.gap)) / 2
+      b.tx = startX + rowShift + col * (m.tileW + m.gap) + m.tileW / 2
       b.ty = startY + row * (m.tileH + m.gap) + m.tileH / 2
 
       if (b.isPuck) {
