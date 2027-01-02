@@ -296,9 +296,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--tb-ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
 .tb-home .phys-puck {

@@ -151,7 +151,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'spanish-anki',
-    name: 'Spanish conjugation deck',
+    name: 'Spanish Conjugation Flashcards',
     kind: 'Python, Anki',
     category: 'Language',
     tags: ['Python', 'Spanish', 'Anki'],
