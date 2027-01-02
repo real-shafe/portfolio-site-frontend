@@ -53,11 +53,11 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'five-words',
-    name: '10 Words Daily',
+    name: 'Daily Word Quiz',
     kind: 'Daily vocabulary',
     category: 'Language',
     tags: ['Vocabulary', 'Daily'],
-    href: 'https://10wordsdaily.com',
+    href: 'https://dailywordquiz.com',
     repo: null,
     thumb: '/images/projects/five-words-640.webp',
     thumbHi: '/images/projects/five-words-1200.webp',
