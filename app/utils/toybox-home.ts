@@ -501,7 +501,6 @@ export function mountToyboxHome(refs: ToyboxRefs): () => void {
     let cols = 4
     if (W < 620) cols = 2
     else if (W < 960) cols = 3
-    else if (W >= 1240) cols = 5
     const rows = Math.ceil((PROJECTS.length + 1) / cols)
     const padX = W < 620 ? 14 : 36
     const gap = W < 620 ? 12 : 20
