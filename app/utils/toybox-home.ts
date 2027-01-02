@@ -215,7 +215,7 @@ export const PROJECTS: PortfolioProject[] = [
     thumb: '/images/projects/five-words-640.webp',
     thumbHi: '/images/projects/five-words-1200.webp',
     accent: '#64748b',
-    text: 'Ten words, phrases or idioms a day to explain in plain language. Claude rates each explanation from 1 to 10.',
+    text: 'Ten words, phrases or idioms a day to explain in plain language. Claude judges whether each explanation is correct.',
     fact: 'Definitions with word origins',
   },
 ]
