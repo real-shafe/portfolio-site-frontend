@@ -206,7 +206,7 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'five-words',
     num: '12',
-    name: 'Five Words',
+    name: 'Ten Words',
     kind: 'Daily vocabulary, Claude API',
     category: 'Language',
     tags: ['Vocabulary', 'Claude API', 'Daily'],
@@ -215,7 +215,7 @@ export const PROJECTS: PortfolioProject[] = [
     thumb: '/images/projects/five-words-640.webp',
     thumbHi: '/images/projects/five-words-1200.webp',
     accent: '#64748b',
-    text: 'Five words, phrases or idioms a day to explain in plain language. Claude rates each explanation from 1 to 10.',
+    text: 'Ten words, phrases or idioms a day to explain in plain language. Claude rates each explanation from 1 to 10.',
     fact: 'Definitions with word origins',
   },
 ]
