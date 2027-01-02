@@ -174,8 +174,8 @@ export const PROJECTS: PortfolioProject[] = [
     thumb: '/images/projects/newton-sim-640.webp',
     thumbHi: '/images/projects/newton-sim-1200.webp',
     accent: '#059669',
-    text: 'A spring-mass physics sandbox with selectable forces, numerical integrators and collision rules.',
-    fact: 'Ported from simulation.py, live energy chart',
+    text: 'Springs, pendulums, cloth and orbits you can drag, with F = ma shown live.',
+    fact: 'Ported from simulation.py, five systems',
   },
 ]
 
