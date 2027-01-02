@@ -53,7 +53,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'five-words',
-    name: '10 Daily Words',
+    name: '10 Words Daily',
     kind: 'Daily vocabulary',
     category: 'Language',
     tags: ['Vocabulary', 'Daily'],
