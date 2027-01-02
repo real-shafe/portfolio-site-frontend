@@ -206,7 +206,7 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'five-words',
     num: '12',
-    name: 'Ten Words',
+    name: '10 Daily Words',
     kind: 'Daily vocabulary, Claude API',
     category: 'Language',
     tags: ['Vocabulary', 'Claude API', 'Daily'],
