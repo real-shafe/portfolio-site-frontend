@@ -54,9 +54,9 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'five-words',
     name: '10 Daily Words',
-    kind: 'Daily vocabulary, Claude API',
+    kind: 'Daily vocabulary',
     category: 'Language',
-    tags: ['Vocabulary', 'Claude API', 'Daily'],
+    tags: ['Vocabulary', 'Daily'],
     href: 'https://10wordsdaily.com',
     repo: null,
     thumb: '/images/projects/five-words-640.webp',
