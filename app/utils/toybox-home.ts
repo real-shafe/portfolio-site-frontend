@@ -180,7 +180,7 @@ export const PROJECTS: PortfolioProject[] = [
     kind: 'Daily vocabulary, Claude API',
     category: 'Language',
     tags: ['Vocabulary', 'Claude API', 'Daily'],
-    href: 'https://five-words.shafe.dev',
+    href: 'https://10wordsdaily.com',
     repo: null,
     thumb: '/images/projects/five-words-640.webp',
     thumbHi: '/images/projects/five-words-1200.webp',
